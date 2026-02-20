@@ -8,7 +8,7 @@ ved å bruke en av metodene vi viste i første forelesning.
 javascript.js
 ******************************************************************************/
 
-// Løs denne oppgaven i index.html
+// Ta ein titt i index.html :)
 
 /******************************************************************************
 OPPGAVE 2
@@ -24,7 +24,43 @@ Du kan velge hva innholdet i variablene skal være. Prøv å bruke både let og
 const når du definerer variablene.
 ******************************************************************************/
 
-// Skriv koden for oppgave 2 her
+const strengePer = 'eg er ein streng av teikn';
+console.log(strengePer);
+let tanteSofie = "eg er og ein streng, men med dobbelt hermeteikn";
+console.log(tanteSofie);
+tanteSofie = `${strengePer}, men ikkje av typen streng. Eg er ein "template literal", og \
+slipp å bryte ut for mange spesialteikn. I tillegg kan eg ha variablar i meg \
+med \${}, og kan brytast over fleire linjer i koden.
+`;
+console.log(tanteSofie);
+
+const eitTal = 23;
+console.log(`eitTal: ${eitTal}.`);
+const eitTalTil = 7.34;
+console.log(`eitTalTil: ${eitTalTil}.`);
+let sumAvTala = eitTal + eitTalTil;
+console.log(`sum: ${sumAvTala}.`);
+
+let isTrue = false;
+if (!isTrue) {
+	console.log(`isTrue: ${isTrue}`);
+}
+isTrue = true;
+if (!!isTrue) {
+	console.log(`Vi kallar ofte <!> for not, men den heiter eigentleg bang eller <i>nverse operator. \
+(Utropsteiknet er ein i snudd på hodet). Det er ingenting i vegen for å snu ein snudd verdi, \
+altså bangbang eller double bang, som i dette tilfellet gjorde at loopen kjøyrde. Dette kan \
+vere nyttig for å først konvertere ein anna datatype til bool, men då invertert, og så snu \
+han tilbake. (Sjekke om han er "truthy" eller "falsy")(t.d. om ein streng eller eigenskap er \
+null eller har verdi)
+	`);
+}
+
+const tabell = [0, 1, 'hei', true];
+// Det kan sjå ut som om tabell ikkje er const då du kan endre verdier i tabellen, men det er berre
+// assignment som er forbode. Derfor kan han ikkje bli til noko anna enn ein tabell.
+tabell.push(2);
+console.log(tabell);
 
 /******************************************************************************
 OPPGAVE 3
@@ -36,7 +72,10 @@ Prøv ut noen av operatorene vi så på i forrige forelesning:
 Skriv noen eksempler der du tester disse operatorene.
 ******************************************************************************/
 
-// Skriv koden for oppgave 3 her
+console.log(sumAvTala += eitTal);
+console.log(++sumAvTala);
+// Dette blir strengsamankopling.
+console.log(sumAvTala += tanteSofie);
 
 /******************************************************************************
 OPPGAVE 4
@@ -65,7 +104,30 @@ let userIsLoggedIn = false;
 let userIsBlocked = false;
 let goToPage = "";
 
-// Skriv koden for oppgave 4 her
+// Utskriven negativ filtrering.
+if (!userName) {
+	console.log('Brukarnamnet er tomt!');
+}
+else if (userAge < 18) {
+	console.log('Brukar er under 18!');
+}
+else if (userIsBlocked) {
+	console.log('Brunar er blokkert... Kva har du gjort??');
+}
+else {
+	userIsLoggedIn = true;
+	goToPage = "/home.html";
+	console.log(`Velkomen heim ${userName}!`);
+}
+
+userName = "Rettleiar";
+
+// Kombinert happy path
+if (!!userName && userAge >= 18 && !userIsBlocked) {
+	userIsLoggedIn = true;
+	goToPage = "/home.html";
+	console.log(`Velkomen heim skal du vere, ${userName}!`);
+}
 
 /******************************************************************************
 OPPGAVE 5
@@ -81,7 +143,28 @@ const variabel = betingelse ? "hvis sann" : "hvis usann";
 Prøv å endre userMale til både true og false og bruk console.log for å sjekke
 at betingelsen din fungerer som den skal.
 ******************************************************************************/
-
+// Lille luringen prøvde å sette userMale til ein const for å lage snublefelle! >.<
 const userMale = false;
+let isMale = true;
+let isOkWithBinGenderedTitle = false;
 
-// Skriv koden for oppgave 5 her
+let userTitle = !isOkWithBinGenderedTitle ? null : isMale ? 'Mr.' : 'Mrs.';
+
+// Sad path guarding.
+if (userTitle === null) {
+	const reasoning = isOkWithBinGenderedTitle ?
+		'Du har ein bug i koden din' :
+		'Brukaren vil ikkje at du skal nytte titlar for binære sosiale kjønn.'
+	console.log(`userTitle er null. ${reasoning}`);
+}
+
+isOkWithBinGenderedTitle = true;
+isMale = false;
+userTitle = !isOkWithBinGenderedTitle ? null : isMale ? 'Mr.' : 'Mrs.';
+console.log(`Hello ${userTitle} ${userName}! Somebody should update the server \
+titling system to accommodate non-binary gender roles, or even better; \
+performative or fluid gender roles. :) Then this would probably become a switch statement. \
+Fun fact: did you know that Mrs. has its origin as a contraction of Mistress? \
+It had different assosiations back then.`
+);
+
